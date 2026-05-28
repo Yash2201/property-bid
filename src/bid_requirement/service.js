@@ -1,5 +1,6 @@
 import Bid from "./model.js";
 import { fetchRequirementByUserLatLong } from "../admin/requirement/service.js";
+import { ensureChatThreadExists } from "../chat/service.js";
 import { buildHttpError } from "../common/helper.js";
 import mongoose from "mongoose";
 
@@ -83,6 +84,12 @@ export const fetchBidByUser = async (userId, role) => {
 export const updateBidStatusByAdmin = async (bidId, adminId, status) => {
   try {
     const bid = await Bid.updateOne({ _id: new mongoose.Types.ObjectId(bidId), adminId },{status});
+
+    // If status is 'accept', auto-create chat thread
+    if (status === "accept") {
+      await ensureChatThreadExists(bidId);
+    }
+
     return bid;
   } catch (err) {
     throw err;

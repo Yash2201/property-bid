@@ -1,12 +1,16 @@
 import express from "express";
-import { sendMessage,readMessage } from "./controller.js";
+import { sendMessage, getMessages } from "./controller.js";
 import { authenticateUser } from "../common/middleware/authentication.js";
-import { sendMessageValidation } from "./validations.js"
+import { sendMessageValidation } from "./validations.js";
 
-const router  = express.Router();
+const router = express.Router();
 
 router.use(authenticateUser);
-router.get('/read',  readMessage);
-router.post('/sent', sendMessageValidation,  sendMessage);
+
+// POST /chat/message - send a message
+router.post("/message", sendMessageValidation, sendMessage);
+
+// GET /chat/messages/:bidId/:propertyId - fetch all messages for a bid
+router.get("/messages/:bidId/:propertyId", getMessages);
 
 export default router;

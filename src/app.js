@@ -14,6 +14,9 @@ const main = async() => {
   await dbConnection();
 
   app.use('/', router);
+  app.get('/health', (req, res)=>{
+    res.status(200).send({ success: true, message: "Server is healthy" });
+  });
   app.use(errorMiddleware);
   
   const PORT = process.env.PORT || 5000;

@@ -3,6 +3,12 @@ import mongooseDelete from "mongoose-delete";
 
 const chatSchema = new mongoose.Schema(
   {
+    bidId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Bid",
+      index: true,
+      required: true,
+    },
     senderId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
