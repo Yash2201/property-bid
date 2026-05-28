@@ -51,7 +51,7 @@ export const deleteRequirement = async (req) => {
 
 export const fetchRequirement = async (req) => {
   try {
-    const requirement = await Requirement.find().select("lat long -_id").lean();
+    const requirement = await Requirement.find().select("property_name lat long -_id").lean();
     return requirement;
   } catch (err) {
     throw err;
